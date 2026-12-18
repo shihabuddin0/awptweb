@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>কোটেশন - অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি ড. আবু সাঈদ রহমান</title>
+<title>কোটেশন - অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি</title>
 
 <!-- অফিসিয়াল বাংলা ফন্ট -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,7 +88,7 @@
         padding-bottom: 20px;
     }
 
-    /* Exact A4 Document Layout */
+    /* Exact A4 Document Layout - সব পেজেই ফুটার নিচে লক থাকবে */
     .document {
         background-color: #fff;
         width: 210mm; 
@@ -99,6 +99,12 @@
         box-shadow: 0 5px 15px rgba(0,0,0,0.4);
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-content {
+        flex: 1;
     }
 
     /* ================= PAGE 1 STYLES ================= */
@@ -118,7 +124,16 @@
     .terms-list { padding-left: 0; list-style-type: none; margin: 0; }
     .terms-list li { position: relative; padding-left: 44px; margin-bottom: 11px; text-align: justify; font-size: 13.8px; line-height: 1.55; }
     .terms-list li::before { content: attr(data-num); position: absolute; left: 20px; font-weight: bold; }
-    .footer { margin-top: 28px; text-align: center; font-weight: bold; font-size: 15px; }
+
+    /* সব পেজের ফুটার সবসময় একদম নিচে থাকবে */
+    .footer {
+        margin-top: auto;
+        padding-top: 15px;
+        padding-bottom: 6px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 15px;
+    }
 
     /* ================= PAGE 2 STYLES ================= */
     .quote-table {
@@ -152,7 +167,15 @@
         body { background-color: #fff; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .control-panel { display: none !important; }
         .document-wrapper { overflow: visible; display: block; padding: 0; gap: 0; }
-        .document { box-shadow: none; width: 210mm; height: 297mm; margin: 0; page-break-after: always; }
+        .document {
+            box-shadow: none;
+            width: 210mm;
+            height: 297mm;
+            margin: 0;
+            page-break-after: always;
+            display: flex !important;
+            flex-direction: column !important;
+        }
         .document:last-child { page-break-after: auto; }
     }
 </style>
@@ -166,18 +189,12 @@
 বাসা: ৫, রোড: ৩৬,
 গুলশান ২, ঢাকা ১২১২।</textarea>
 
-    <div style="display: flex; gap: 15px;">
-        <div style="flex: 1;">
-            <label for="workNameInput">২. কাজের নাম:</label>
-            <input type="text" id="workNameInput" value="ওয়াটার ড্যাম্প ও হিট প্রুফিং">
-        </div>
-        <div style="flex: 1;">
-            <label for="quoteNoInput">৩. কোটেশন নং:</label>
-            <input type="number" id="quoteNoInput" value="26011">
-        </div>
+    <div>
+        <label for="workNameInput">২. কাজের নাম:</label>
+        <input type="text" id="workNameInput" value="ওয়াটার ড্যাম্প ও হিট প্রুফিং" style="margin-top: 8px;">
     </div>
 
-    <label>৪. রেট এবং পরিমাণ ক্যালকুলেটর (২য় পেজের জন্য):</label>
+    <label>৩. রেট এবং পরিমাণ ক্যালকুলেটর (২য় পেজের জন্য):</label>
     <div style="display: flex; gap: 10px; background: #fff; padding: 10px; border-radius: 5px; border: 1px solid #777;">
         <select id="rowSelect" onchange="loadRowData()" style="flex: 1.3; border:none; outline:none; background:#f4f4f4;">
             <option value="1">১নং সারি (ছাদ প্রস্তুতি)</option>
@@ -198,56 +215,58 @@
 <div class="document-wrapper">
     <!-- ================= PAGE 1 ================= -->
     <div class="document" id="page-1">
-        <div class="header">
-            <div class="logo-container">
-                <img src="logo.jpg" alt="AWT লোগো" class="logo-img">
-                <p class="logo-text">অ্যাডভান্সড ওয়াটারপ্রুফ<br>টেকনোলজি</p>
+        <div class="page-content">
+            <div class="header">
+                <div class="logo-container">
+                    <img src="logo.jpg" alt="AWT লোগো" class="logo-img">
+                    <p class="logo-text">অ্যাডভান্সড ওয়াটারপ্রুফ<br>টেকনোলজি</p>
+                </div>
+                <div class="company-info">
+                    লাইসেন্স নং: TRAD/DNCC/041726/2023<br>
+                    অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি<br>
+                    প্রধান কার্যালয়: বাইপেল, সাভার, ঢাকা-১৩৪০<br>
+                    ইমেইল: advanced.tenchnology133@gmail.com<br>
+                    ওয়েবসাইট: https://awpt.tech<br>
+                    মোবাইল: ০১৭১৪-৬৩৩৩৪১
+                </div>
             </div>
-            <div class="company-info">
-                লাইসেন্স নং: TRAD/DNCC/041726/2023<br>
-                অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি<br>
-                প্রধান কার্যালয়: বাইপেল, সাভার, ঢাকা-১৩৪০<br>
-                ইমেইল: advanced.tenchnology133@gmail.com<br>
-                ওয়েবসাইট: https://awpt.tech<br>
-                মোবাইল: ০১৭১৪-৬৩৩৩৪১
+
+            <div class="meta-data">
+                <div class="recipient">
+                    বরাবর,<br>
+                    <span id="clientDisplay">
+                        <b>ড. আবু সাঈদ রহমান</b><br>
+                        <b>বাসা: ৫, রোড: ৩৬,</b><br>
+                        <b>গুলশান ২, ঢাকা ১২১২।</b>
+                    </span>
+                </div>
+                <div class="quotation-details">
+                    <b>কোটেশন নং:</b><br>
+                    <b>সূত্র:</b><br>
+                    <b>তারিখ:</b>
+                </div>
             </div>
-        </div>
 
-        <div class="meta-data">
-            <div class="recipient">
-                বরাবর,<br>
-                <span id="clientDisplay">
-                    <b>ড. আবু সাঈদ রহমান</b><br>
-                    <b>বাসা: ৫, রোড: ৩৬,</b><br>
-                    <b>গুলশান ২, ঢাকা ১২১২।</b>
-                </span>
+            <div class="subject">
+                বিষয়: <span id="workSubject">ওয়াটার ড্যাম্প ও হিট প্রুফিং</span> কাজের কোটেশন দাখিল প্রসঙ্গে।
             </div>
-            <div class="quotation-details">
-                <b><span id="displayQuoteNo">কোটেশন নং: AWT-২৬০১১/২৬</span></b><br>
-                <b>সূত্র:</b><br>
-                <b><span id="displayDate">তারিখ: </span></b>
+
+            <div class="body-text">
+                <p>মহোদয়,</p>
+                <p><strong>"অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি"</strong>-এর প্রতি আপনার সদয় আগ্রহ প্রকাশের জন্য আমরা আন্তরিকভাবে কৃতজ্ঞ। আপনার চাহিদা অনুযায়ী <strong>"<span id="workBody">ওয়াটার ড্যাম্প ও হিট প্রুফিং</span>"</strong> কাজের জন্য আমাদের কোটেশন (দরপত্র) অত্যন্ত আনন্দের সাথে আপনার সদয় বিবেচনার জন্য দাখিল করছি।</p>
+                <p>আমরা শিল্প ও আবাসিক খাতে সর্বশেষ আধুনিক প্রযুক্তি এবং উচ্চমানসম্পন্ন পণ্য ব্যবহার করে কাজ করে থাকি। ইতিমধ্যেই আমরা সঠিক প্রয়োগ ও নির্ধারিত সময়ের মধ্যে অসংখ্য প্রকল্প সফলভাবে সম্পন্ন করেছি। এই কোটেশনের যেকোনো বিষয়ে বিস্তারিত জানতে অনুগ্রহ করে নিম্নস্বাক্ষরকারীর সাথে নির্দ্বিধায় যোগাযোগ করার জন্য অনুরোধ করা হলো।</p>
+                <p>এমতাবস্থায়, আমরা আশা করছি যে অন্যান্য অংশগ্রহণকারীদের তুলনায় আমাদের প্রস্তাবিত দরটি ন্যায্য ও যুক্তিসঙ্গত হিসেবে বিবেচিত হবে।</p>
             </div>
-        </div>
 
-        <div class="subject">
-            বিষয়: <span id="workSubject">ওয়াটার ড্যাম্প ও হিট প্রুফিং</span> কাজের কোটেশন দাখিল প্রসঙ্গে।
-        </div>
-
-        <div class="body-text">
-            <p>মহোদয়,</p>
-            <p><strong>"অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি"</strong>-এর প্রতি আপনার সদয় আগ্রহ প্রকাশের জন্য আমরা আন্তরিকভাবে কৃতজ্ঞ। আপনার চাহিদা অনুযায়ী <strong>"<span id="workBody">ওয়াটার ড্যাম্প ও হিট প্রুফিং</span>"</strong> কাজের জন্য আমাদের কোটেশন (দরপত্র) অত্যন্ত আনন্দের সাথে আপনার সদয় বিবেচনার জন্য দাখিল করছি।</p>
-            <p>আমরা শিল্প ও আবাসিক খাতে সর্বশেষ আধুনিক প্রযুক্তি এবং উচ্চমানসম্পন্ন পণ্য ব্যবহার করে কাজ করে থাকি। ইতিমধ্যেই আমরা সঠিক প্রয়োগ ও নির্ধারিত সময়ের মধ্যে অসংখ্য প্রকল্প সফলভাবে সম্পন্ন করেছি। এই কোটেশনের যেকোনো বিষয়ে বিস্তারিত জানতে অনুগ্রহ করে নিম্নস্বাক্ষরকারীর সাথে নির্দ্বিধায় যোগাযোগ করার জন্য অনুরোধ করা হলো।</p>
-            <p>এমতাবস্থায়, আমরা আশা করছি যে অন্যান্য অংশগ্রহণকারীদের তুলনায় আমাদের প্রস্তাবিত দরটি ন্যায্য ও যুক্তিসঙ্গত হিসেবে বিবেচিত হবে।</p>
-        </div>
-
-        <div class="terms-section">
-            <h3>শর্তাবলী:</h3>
-            <ul class="terms-list">
-                <li data-num="১.">মোট বিলের ৬০% ওয়ার্ক অর্ডারের সাথে, ৩০% মালামাল সাইটে পৌঁছানোর পর এবং অবশিষ্ট ১০% প্রকল্প হস্তান্তরের সময় পরিশোধ করতে হবে।</li>
-                <li data-num="২.">আপনার সাইটে কাজ শুরু করার সময় মেশিনপত্র চালানোর জন্য নিরবচ্ছিন্ন ইউটিলিটি (বিদ্যুৎ ও পানি) সংযোগ সরবরাহ করার জন্য অনুরোধ করা হলো। কাজের সময় যেকোনো ধরনের বিঘ্ন, অনাকাঙ্ক্ষিত পরিস্থিতি বা ক্ষতি এড়াতে কর্মস্থল খালি ও নিরাপদ রাখতে হবে। প্রয়োজনে হাই-ভোল্টেজ লাইনের কাছাকাছি কাজ করার সময় নিরাপত্তার স্বার্থে বিদ্যুৎ সংযোগ সাময়িকভাবে বন্ধ রাখার প্রয়োজন হতে পারে।</li>
-                <li data-num="৩.">প্রস্তাবিত এই মূল্যের মধ্যে কোনো প্রকার ভ্যাট (VAT) ও ট্যাক্স (Tax) অন্তর্ভুক্ত নয়।</li>
-                <li data-num="৪.">এই কোটেশনটির মেয়াদ আগামী <b><span id="displayValidDate"></span></b> তারিখ পর্যন্ত বলবৎ থাকবে।</li>
-            </ul>
+            <div class="terms-section">
+                <h3>শর্তাবলী:</h3>
+                <ul class="terms-list">
+                    <li data-num="১.">মোট বিলের ৬০% ওয়ার্ক অর্ডারের সাথে, ৩০% মালামাল সাইটে পৌঁছানোর পর এবং অবশিষ্ট ১০% প্রকল্প হস্তান্তরের সময় পরিশোধ করতে হবে।</li>
+                    <li data-num="২.">আপনার সাইটে কাজ শুরু করার সময় মেশিনপত্র চালানোর জন্য নিরবচ্ছিন্ন ইউটিলিটি (বিদ্যুৎ ও পানি) সংযোগ সরবরাহ করার জন্য অনুরোধ করা হলো। কাজের সময় যেকোনো ধরনের বিঘ্ন, অনাকাঙ্ক্ষিত পরিস্থিতি বা ক্ষতি এড়াতে কর্মস্থল খালি ও নিরাপদ রাখতে হবে। প্রয়োজনে হাই-ভোল্টেজ লাইনের কাছাকাছি কাজ করার সময় নিরাপত্তার স্বার্থে বিদ্যুৎ সংযোগ সাময়িকভাবে বন্ধ রাখার প্রয়োজন হতে পারে।</li>
+                    <li data-num="৩.">প্রস্তাবিত এই মূল্যের মধ্যে কোনো প্রকার ভ্যাট (VAT) ও ট্যাক্স (Tax) অন্তর্ভুক্ত নয়।</li>
+                    <li data-num="৪.">এই কোটেশনটির মেয়াদ আগামী <span style="display:inline-block; width: 100px;"></span> তারিখ পর্যন্ত বলবৎ থাকবে।</li>
+                </ul>
+            </div>
         </div>
 
         <div class="footer">
@@ -257,134 +276,136 @@
 
     <!-- ================= PAGE 2 ================= -->
     <div class="document" id="page-2">
-        <table class="quote-table">
-            <tr>
-                <td style="width: 8%;"></td>
-                <td colspan="4" class="text-red" style="padding: 9px;">ওয়াটার ড্যাম্প ও হিট প্রুফিং কাজ</td>
-            </tr>
-            <tr>
-                <td colspan="5" class="bg-purple" style="padding: 7px;">&nbsp;&nbsp;ভবন মালিকের নাম: <span id="page2ClientOwner">ড. আবু সাঈদ রহমান</span></td>
-            </tr>
-            <tr>
-                <td colspan="4" style="padding: 7px; font-weight: bold;">মনোযোগ আকর্ষণ: <span id="page2ClientAttn">ড. আবু সাঈদ রহমান</span></td>
-                <td style="padding: 7px; font-weight: bold; font-size: 13px;">তারিখ: <span id="page2Date"></span></td>
-            </tr>
-            <tr>
-                <th class="bg-purple" style="width:8%; text-align:center;">ক্রমিক নং</th>
-                <th class="bg-purple" style="width:45%; text-align:center;">কাজ ও পণ্যের বিবরণ</th>
-                <th class="bg-purple" style="width:12%; text-align:center;">পরিমাণ</th>
-                <th class="bg-purple" style="width:15%; text-align:center;">দর<br>(টাকা)</th>
-                <th class="bg-purple" style="width:20%; text-align:center;">মোট টাকা</th>
-            </tr>
+        <div class="page-content">
+            <table class="quote-table">
+                <tr>
+                    <td style="width: 8%;"></td>
+                    <td colspan="4" class="text-red" style="padding: 9px;">ওয়াটার ড্যাম্প ও হিট প্রুফিং কাজ</td>
+                </tr>
+                <tr>
+                    <td colspan="5" class="bg-purple" style="padding: 7px;">&nbsp;&nbsp;ভবন মালিকের নাম: <span id="page2ClientOwner">ড. আবু সাঈদ রহমান</span></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="padding: 7px; font-weight: bold;">মনোযোগ আকর্ষণ: <span id="page2ClientAttn">ড. আবু সাঈদ রহমান</span></td>
+                    <td style="padding: 7px; font-weight: bold; font-size: 13px;">তারিখ:</td>
+                </tr>
+                <tr>
+                    <th class="bg-purple" style="width:8%; text-align:center;">ক্রমিক নং</th>
+                    <th class="bg-purple" style="width:45%; text-align:center;">কাজ ও পণ্যের বিবরণ</th>
+                    <th class="bg-purple" style="width:12%; text-align:center;">পরিমাণ</th>
+                    <th class="bg-purple" style="width:15%; text-align:center;">দর<br>(টাকা)</th>
+                    <th class="bg-purple" style="width:20%; text-align:center;">মোট টাকা</th>
+                </tr>
+                
+                <!-- Row 1 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০১.</td>
+                    <td>
+                        <span class="bg-yellow">ছাদ প্রস্তুতিমূলক কাজ (Roof Preparation)</span><br>
+                        গ্রাউটিং ক্লিয়ার, স্টোন প্যাটার্ন ক্লিয়ার, ফাটল সমাধান (Crack Solution), সিলিকন (ইউএস), লিকুইড রেজিন ফাইবার (ইউএস)
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-1"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-1"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-1"></td>
+                </tr>
+                
+                <!-- Row 2 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০২.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">সিমেন্টিশাস ওয়াটারপ্রুফিং কাজ</span><br>
+                        ৩ (তিন) স্তরের অ্যাক্রিলিক সিমেন্টিশাস ওয়াটারপ্রুফিং কোটিং।<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K) ও সুপার ল্যাটেক্স (Super Latex)।<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-2"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-2"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-2"></td>
+                </tr>
+                
+                <!-- Row 3 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০৩.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">মিড কোট (ওয়াটার স্লোপিং)</span><br>
+                        ২ (দুই) স্তরের কাজ (ওয়াটার স্লোপিং-এর জন্য)<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K), সুপার ল্যাটেক্স, নিটোটাইল এমপিএ (Nitotile MPA), বালি।<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-3"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-3"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-3"></td>
+                </tr>
+                
+                <!-- Row 4 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০৪.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">ছাদের তাপমাত্রা হ্রাসকরণ</span><br>
+                        ২ (দুই) স্তরের কাজ (হিট প্রুফিং-এর জন্য)<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> রুফ সিল (Roof Seal - অ্যাক্রিলেট উইথ পিইউ)<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-4"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-4"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-4"></td>
+                </tr>
+                
+                <!-- Row 5 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০৫.</td>
+                    <td>টাইলস ডিজাইন বা অন্য কোনো কাস্টমাইজড ডিজাইন ব্যতীত সাধারণ ছাদ ফ্লোরিং।</td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-5"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-5"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-5"></td>
+                </tr>
+                
+                <!-- Row 6 -->
+                <tr>
+                    <td style="text-align:center; font-weight:bold;">০৬.</td>
+                    <td style="font-weight:bold;">কাজের জন্য প্রয়োজনীয় সকল যন্ত্রপাতি আমাদের পক্ষ থেকে সরবরাহ করা হবে।</td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-6"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-6"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-6"></td>
+                </tr>
+                
+                <!-- Totals -->
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">মোট মূল্য</td>
+                    <td style="text-align:center; font-weight:bold;" id="total-amount"></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">পরিবহন খরচ</td>
+                    <td style="text-align:center; font-weight:bold;">প্রযোজ্য নয়</td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">সর্বমোট মূল্য</td>
+                    <td style="text-align:center; font-weight:bold;" id="grand-total"></td>
+                </tr>
+            </table>
             
-            <!-- Row 1 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০১.</td>
-                <td>
-                    <span class="bg-yellow">ছাদ প্রস্তুতিমূলক কাজ (Roof Preparation)</span><br>
-                    গ্রাউটিং ক্লিয়ার, স্টোন প্যাটার্ন ক্লিয়ার, ফাটল সমাধান (Crack Solution), সিলিকন (ইউএস), লিকুইড রেজিন ফাইবার (ইউএস)
-                </td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-1"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-1"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-1"></td>
-            </tr>
+            <!-- In words text -->
+            <div id="amount-in-words" style="font-weight:bold; font-size:14.5px; margin-top:12px; padding-left:20px; min-height: 20px;"></div>
             
-            <!-- Row 2 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০২.</td>
-                <td style="padding-bottom: 0;">
-                    <span class="bg-yellow">সিমেন্টিশাস ওয়াটারপ্রুফিং কাজ</span><br>
-                    ৩ (তিন) স্তরের অ্যাক্রিলিক সিমেন্টিশাস ওয়াটারপ্রুফিং কোটিং।<br>
-                    <div class="inner-sub-row">
-                        <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K) ও সুপার ল্যাটেক্স (Super Latex)।<br>
-                        <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
-                    </div>
-                </td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-2"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-2"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-2"></td>
-            </tr>
-            
-            <!-- Row 3 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০৩.</td>
-                <td style="padding-bottom: 0;">
-                    <span class="bg-yellow">মিড কোট (ওয়াটার স্লোপিং)</span><br>
-                    ২ (দুই) স্তরের কাজ (ওয়াটার স্লোপিং-এর জন্য)<br>
-                    <div class="inner-sub-row">
-                        <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K), সুপার ল্যাটেক্স, নিটোটাইল এমপিএ (Nitotile MPA), বালি।<br>
-                        <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
-                    </div>
-                </td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-3"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-3"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-3"></td>
-            </tr>
-            
-            <!-- Row 4 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০৪.</td>
-                <td style="padding-bottom: 0;">
-                    <span class="bg-yellow">ছাদের তাপমাত্রা হ্রাসকরণ</span><br>
-                    ২ (দুই) স্তরের কাজ (হিট প্রুফিং-এর জন্য)<br>
-                    <div class="inner-sub-row">
-                        <b>পণ্য:</b> রুফ সিল (Roof Seal - অ্যাক্রিলেট উইথ পিইউ)<br>
-                        <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
-                    </div>
-                </td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-4"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-4"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-4"></td>
-            </tr>
-            
-            <!-- Row 5 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০৫.</td>
-                <td>টাইলস ডিজাইন বা অন্য কোনো কাস্টমাইজড ডিজাইন ব্যতীত সাধারণ ছাদ ফ্লোরিং।</td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-5"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-5"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-5"></td>
-            </tr>
-            
-            <!-- Row 6 -->
-            <tr>
-                <td style="text-align:center; font-weight:bold;">০৬.</td>
-                <td style="font-weight:bold;">কাজের জন্য প্রয়োজনীয় সকল যন্ত্রপাতি আমাদের পক্ষ থেকে সরবরাহ করা হবে।</td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-6"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-6"></td>
-                <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-6"></td>
-            </tr>
-            
-            <!-- Totals -->
-            <tr>
-                <td colspan="4" style="text-align:right; font-weight:bold;">মোট মূল্য</td>
-                <td style="text-align:center; font-weight:bold;" id="total-amount"></td>
-            </tr>
-            <tr>
-                <td colspan="4" style="text-align:right; font-weight:bold;">পরিবহন খরচ</td>
-                <td style="text-align:center; font-weight:bold;">প্রযোজ্য নয়</td>
-            </tr>
-            <tr>
-                <td colspan="4" style="text-align:right; font-weight:bold;">সর্বমোট মূল্য</td>
-                <td style="text-align:center; font-weight:bold;" id="grand-total"></td>
-            </tr>
-        </table>
-        
-        <!-- In words text -->
-        <div id="amount-in-words" style="font-weight:bold; font-size:14.5px; margin-top:12px; padding-left:20px; min-height: 20px;"></div>
-        
-        <div style="margin-top:24px; padding: 0 10px; font-weight:bold; font-size:13.8px; text-decoration:underline; text-align:justify; line-height:1.55;">
-            বিশেষ দ্রষ্টব্য: আপনার প্রদত্ত তথ্যের ভিত্তিতে বর্তমানে আনুমানিক <span id="note-qty-display">মাপজোখের পর</span> বর্গফুট হিসাব করে এই কোটেশনটি প্রদান করা হলো। তবে কাজ শুরু করার পূর্বে আমাদের টেকনিশিয়ান আপনার উপস্থিতিতে সরেজমিনে চূড়ান্ত মাপজোখ করবেন। চূড়ান্ত মাপজোখের ক্ষেত্রফল অনুযায়ীই মূল বিল নির্ধারিত হবে।
+            <div style="margin-top:24px; padding: 0 10px; font-weight:bold; font-size:13.8px; text-decoration:underline; text-align:justify; line-height:1.55;">
+                বিশেষ দ্রষ্টব্য: আপনার প্রদত্ত তথ্যের ভিত্তিতে বর্তমানে আনুমানিক <span id="note-qty-display">মাপজোখের পর</span> বর্গফুট হিসাব করে এই কোটেশনটি প্রদান করা হলো। তবে কাজ শুরু করার পূর্বে আমাদের টেকনিশিয়ান আপনার উপস্থিতিতে সরেজমিনে চূড়ান্ত মাপজোখ করবেন। চূড়ান্ত মাপজোখের ক্ষেত্রফল অনুযায়ীই মূল বিল নির্ধারিত হবে।
+            </div>
         </div>
         
-        <div class="footer" style="margin-top:32px;">
+        <div class="footer">
             আপনার কাজের জন্য আমাদের কোটেশন দাখিলের সুযোগ দেওয়ার জন্য আপনাকে অসংখ্য ধন্যবাদ।
         </div>
     </div>
 
     <!-- ================= PAGE 3 ================= -->
-    <div class="document" id="page-3" style="display: flex; flex-direction: column;">
-        <div style="flex-grow: 1; padding: 20px;">
+    <div class="document" id="page-3">
+        <div class="page-content" style="padding: 20px;">
             <h3 style="text-decoration: underline; font-size: 18px; margin-bottom: 22px;">ওয়ারেন্টি:</h3>
             
             <p style="font-weight: bold; font-size: 15px; margin-bottom: 15px;">উভয় পক্ষের সম্মত শর্তাবলী ও নির্ধারিত সময়সীমা অনুযায়ী এই কাজের জন্য ওয়ারেন্টি প্রদান করা হবে।</p>
@@ -405,7 +426,7 @@
             </p>
         </div>
         
-        <div class="footer" style="padding-bottom: 30px;">
+        <div class="footer">
             আপনার কাজের জন্য আমাদের কোটেশন দাখিলের সুযোগ দেওয়ার জন্য আপনাকে অসংখ্য ধন্যবাদ।
         </div>
     </div>
@@ -452,28 +473,6 @@
         workSubject.innerText = this.value || "কাজের নাম";
         workBody.innerText = this.value || "কাজের নাম";
     });
-
-    const quoteNoInput = document.getElementById('quoteNoInput');
-    const displayQuoteNo = document.getElementById('displayQuoteNo');
-    let savedQuoteNo = localStorage.getItem('awt_last_quote_no') || '26011';
-    quoteNoInput.value = savedQuoteNo;
-    displayQuoteNo.innerText = 'কোটেশন নং: AWT-' + toBnDigits(savedQuoteNo) + '/২৬';
-
-    quoteNoInput.addEventListener('input', function() {
-        displayQuoteNo.innerText = 'কোটেশন নং: AWT-' + toBnDigits(this.value) + '/২৬';
-    });
-
-    // --- বাংলা তারিখ ---
-    const monthNamesBn = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-    const today = new Date();
-    const dateString = toBnDigits(String(today.getDate()).padStart(2, '0')) + ' ' + monthNamesBn[today.getMonth()] + ' ' + toBnDigits(today.getFullYear());
-    document.getElementById('displayDate').innerText = 'তারিখ: ' + dateString;
-    document.getElementById('page2Date').innerText = dateString;
-
-    const validDate = new Date(today);
-    validDate.setDate(validDate.getDate() + 30);
-    const validDateString = toBnDigits(String(validDate.getDate()).padStart(2, '0')) + ' ' + monthNamesBn[validDate.getMonth()] + ' ' + toBnDigits(validDate.getFullYear());
-    document.getElementById('displayValidDate').innerText = validDateString;
 
     // --- Dynamic Table Calculation Logic ---
     let rowData = {
@@ -608,14 +607,6 @@
     function saveAndPrint() {
         updateClientNameAndTitle();
         window.print();
-        let currentNo = parseInt(quoteNoInput.value);
-        let nextNo = currentNo + 1;
-        localStorage.setItem('awt_last_quote_no', nextNo.toString());
-
-        setTimeout(() => {
-            quoteNoInput.value = nextNo;
-            displayQuoteNo.innerText = 'কোটেশন নং: AWT-' + toBnDigits(nextNo) + '/২৬';
-        }, 1000);
     }
     
     updateClientNameAndTitle();
