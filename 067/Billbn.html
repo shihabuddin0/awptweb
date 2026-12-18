@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>চূড়ান্ত বিল - অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি</title>
+
+<!-- অফিসিয়াল বাংলা ফন্ট -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- PDF Generation Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+    /* Reset and General Setup */
+    body {
+        font-family: "Noto Serif Bengali", "SolaimanLipi", "Nikosh", serif;
+        background-color: #525659;
+        margin: 0;
+        padding: 20px;
+        color: #111;
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+
+    /* --- Control Panel --- */
+    .control-panel {
+        background-color: #3b3f42;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        width: 100%; 
+        max-width: 210mm;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    .control-panel label {
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: bold;
+        margin-bottom: -5px;
+    }
+
+    .control-panel textarea, .control-panel input, .control-panel select {
+        width: 100%;
+        padding: 10px;
+        font-size: 15px;
+        font-family: inherit;
+        border-radius: 5px;
+        border: 1px solid #777;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+    
+    .control-panel textarea { resize: vertical; }
+
+    /* Download Button */
+    .download-btn {
+        background-color: #0f4c81;
+        color: #ffffff;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        font-family: inherit;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        transition: background-color 0.3s;
+        margin-top: 10px;
+    }
+    
+    .download-btn:hover { background-color: #082d4f; }
+    .download-btn:disabled { background-color: #555; cursor: not-allowed; }
+
+    /* Document Wrapper */
+    .document-wrapper {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: auto;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        gap: 25px; 
+        padding-bottom: 20px;
+    }
+
+    /* Exact A4 Document Layout - সব পেজেই ফুটার নিচে লক থাকবে */
+    .document {
+        background-color: #fff;
+        width: 210mm; 
+        min-width: 210mm;
+        height: 297mm; 
+        padding: 14mm 11mm; 
+        box-sizing: border-box;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-content {
+        flex: 1;
+    }
+
+    /* ================= PAGE 1 STYLES ================= */
+    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+    .logo-container { text-align: center; width: 190px; }
+    .logo-img { width: 100px; height: 70px; object-fit: contain; display: block; margin: 0 auto; }
+    .logo-text { font-size: 10px; font-weight: bold; margin: 5px 0 0; color: #123e70; line-height: 1.3; }
+    .company-info { border: 1px solid #333; padding: 8px 12px; font-size: 13px; line-height: 1.45; width: 390px; box-sizing: border-box; }
+    .meta-data { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; font-size: 14px; }
+    .recipient { line-height: 1.55; width: 55%; margin-top: 0; padding-top: 0; }
+    .quotation-details { line-height: 1.65; width: 42%; margin-top: 0; padding-top: 0; }
+    .subject { font-weight: bold; font-size: 14.5px; margin-bottom: 18px; }
+    .body-text { font-size: 14px; line-height: 1.58; text-align: justify; }
+    .body-text p { margin: 0 0 14px 0; }
+    .terms-section { margin-top: 18px; }
+    .terms-section h3 { font-size: 15px; text-decoration: underline; margin: 0 0 12px 0; }
+    .terms-list { padding-left: 0; list-style-type: none; margin: 0; }
+    .terms-list li { position: relative; padding-left: 44px; margin-bottom: 11px; text-align: justify; font-size: 13.8px; line-height: 1.55; }
+    .terms-list li::before { content: attr(data-num); position: absolute; left: 20px; font-weight: bold; }
+
+    /* সব পেজের ফুটার সবসময় একদম নিচে থাকবে */
+    .footer {
+        margin-top: auto;
+        padding-top: 12px;
+        padding-bottom: 6px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    /* ================= PAGE 2 STYLES ================= */
+    .quote-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: inherit;
+        font-size: 13.2px;
+        margin-top: 4px;
+        position: relative;
+    }
+    .quote-table th, .quote-table td {
+        border: 1px solid #000;
+        padding: 4px 6px;
+        vertical-align: middle;
+        line-height: 1.4;
+    }
+    .quote-table .bg-purple { background-color: #835c9e; color: #000; font-weight: bold; }
+    .quote-table .bg-yellow { background-color: #ffff00; font-weight: bold; padding: 0 3px; }
+    .quote-table .text-red { color: #d92424; font-weight: bold; font-size: 16.5px; text-align: center; }
+    
+    .inner-sub-row {
+        border-top: 1px solid #000;
+        padding: 4px 6px 4px 10px; 
+        text-align: left; 
+        font-size: 12.5px;
+        margin: 4px -6px -4px -6px; 
+    }
+
+    /* Print Setup */
+    @media print {
+        @page { size: A4; margin: 0mm; }
+        body { background-color: #fff; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .control-panel { display: none !important; }
+        .document-wrapper { overflow: visible; display: block; padding: 0; gap: 0; }
+        .document {
+            box-shadow: none;
+            width: 210mm;
+            height: 297mm;
+            margin: 0;
+            page-break-after: always;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        .document:last-child { page-break-after: auto; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Control Panel -->
+<div class="control-panel">
+    <label for="clientInput">১. ক্লায়েন্টের নাম, ঠিকানা ও ফোন নাম্বার:</label>
+    <textarea id="clientInput" rows="4" placeholder="নাম, ঠিকানা ও মোবাইল নাম্বার লিখুন..."></textarea>
+
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 150px;">
+            <label for="quoteNoInput">২. বিল নং (অটোমেটিক):</label>
+            <input type="number" id="quoteNoInput" readonly style="background: #e9ecef; margin-top: 6px;">
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+            <label for="refInput">৩. সূত্র (Ref):</label>
+            <input type="text" id="refInput" oninput="updateRef()" placeholder="ঐচ্ছিক..." style="margin-top: 6px;">
+        </div>
+        <div style="flex: 1.6; min-width: 220px;">
+            <label for="advanceInput">৪. পরিশোধিত টাকা (Paid Amount):</label>
+            <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px;">
+                <input type="number" id="advanceInput" oninput="handleManualAdvance()" value="0" placeholder="যেমন: 50000" style="flex: 1;">
+                
+                <div style="display: flex; align-items: center; gap: 6px; background: #fff; padding: 9px 10px; border-radius: 5px; border: 1px solid #777; white-space: nowrap;">
+                    <input type="checkbox" id="fullPaidCheckbox" onchange="toggleFullPaid()" style="width: 18px; height: 18px; cursor: pointer; margin: 0;">
+                    <label for="fullPaidCheckbox" style="color: #111; margin: 0; font-size: 14px; cursor: pointer;">সম্পূর্ণ পরিশোধিত</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKBOX SYSTEM FOR ROWS -->
+    <label>৫. কাজের রেট ও পরিমাণ (যেগুলোর রেট বসাতে চান, শুধু সেগুলোতে টিক দিন):</label>
+    <div style="background: #fff; padding: 15px; border-radius: 5px; border: 1px solid #777; display: flex; flex-direction: column; gap: 10px;">
+        
+        <!-- Row 1 -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-1" onchange="toggleRow(1)" style="width: 18px; height: 18px; cursor:pointer;">
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">১নং সারি (ছাদ প্রস্তুতি)</span>
+            <input type="number" id="qty-1" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+            <input type="number" id="rate-1" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+        </div>
+
+        <!-- Row 2 -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-2" onchange="toggleRow(2)" style="width: 18px; height: 18px; cursor:pointer;">
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">২নং সারি (সিমেন্টিশাস ওয়াটারপ্রুফিং)</span>
+            <input type="number" id="qty-2" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+            <input type="number" id="rate-2" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+        </div>
+
+        <!-- Row 3 (Checked by default - ছাদ) -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-3" onchange="toggleRow(3)" style="width: 18px; height: 18px; cursor:pointer;" checked>
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">৩নং সারি (<span style="color:#0f4c81;">ছাদ / Rooftop</span>)</span>
+            <input type="number" id="qty-3" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="number" id="rate-3" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <!-- Row 4 -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-4" onchange="toggleRow(4)" style="width: 18px; height: 18px; cursor:pointer;">
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">৪নং সারি (<span style="color:#0f4c81;">সাইড ওয়াল / Side wall</span>)</span>
+            <input type="number" id="qty-4" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+            <input type="number" id="rate-4" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+        </div>
+
+        <!-- Row 5 -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-5" onchange="toggleRow(5)" style="width: 18px; height: 18px; cursor:pointer;">
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">৫নং সারি (ডিজাইন ছাড়া ফ্লোরিং)</span>
+            <input type="number" id="qty-5" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+            <input type="number" id="rate-5" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+        </div>
+
+        <!-- Row 6 -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="enable-6" onchange="toggleRow(6)" style="width: 18px; height: 18px; cursor:pointer;">
+            <span style="flex: 1.5; font-size: 14.5px; font-weight:bold;">৬নং সারি (প্রয়োজনীয় যন্ত্রপাতি)</span>
+            <input type="number" id="qty-6" oninput="renderTable()" placeholder="পরিমাণ (বর্গফুট)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+            <input type="number" id="rate-6" oninput="renderTable()" placeholder="দর (টাকা)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
+        </div>
+    </div>
+    
+    <!-- WARRANTY DROPDOWN -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <label for="warrantySelect" style="flex: 1; margin: 0;">৬. সার্ভিস ওয়ারেন্টি (বছর):</label>
+        <select id="warrantySelect" onchange="updateWarranty()" style="flex: 2; padding: 8px; border-radius: 4px; border: 1px solid #777;">
+            <!-- JS will inject options here -->
+        </select>
+    </div>
+
+    <!-- BUTTON -->
+    <button class="download-btn" onclick="saveAndPrint()">⬇ ক্লাউডে সেভ ও প্রিন্ট করুন</button>
+</div>
+
+<div class="document-wrapper">
+    <!-- ================= PAGE 1 ================= -->
+    <div class="document" id="page-1">
+        <div class="page-content">
+            <div class="header">
+                <div class="logo-container">
+                    <img src="logo.jpg" alt="AWT লোগো" class="logo-img">
+                    <p class="logo-text">অ্যাডভান্সড ওয়াটারপ্রুফ<br>টেকনোলজি</p>
+                </div>
+                <div class="company-info">
+                    লাইসেন্স নং: TRAD/DNCC/041726/2023<br>
+                    অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি<br>
+                    প্রধান কার্যালয়: বাইপেল, সাভার, ঢাকা-১৩৪০<br>
+                    ইমেইল: advanced.technology133@gmail.com<br>
+                    ওয়েবসাইট: https://awpt.tech<br>
+                    মোবাইল: ০১৭১৪-৬৩৩৩৪১ - ০১৭২৪-২৮১৮৬৫
+                </div>
+            </div>
+
+            <div class="meta-data">
+                <div class="recipient">
+                    বরাবর,<br>
+                    <span id="clientDisplay">
+                        <!-- Dynamic Data -->
+                    </span>
+                </div>
+                <div class="quotation-details">
+                    <b><span id="displayQuoteNo">বিল নং: AWT-B-...../২৬</span></b><br>
+                    <b>সূত্র: <span id="displayRef"></span></b><br>
+                    <b><span id="displayDate">তারিখ: </span></b>
+                </div>
+            </div>
+
+            <div class="subject">
+                বিষয়: ওয়াটার প্রুফিং, ড্যাম্প প্রুফিং ও হিট প্রুফিং কাজের চূড়ান্ত বিল দাখিল প্রসঙ্গে।
+            </div>
+
+            <div class="body-text">
+                <p>মহোদয়,</p>
+                <p><strong>"অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি"</strong>-এর প্রতি আপনার সদয় আস্থা ও আমাদের সাথে কাজ করার জন্য আমরা আন্তরিকভাবে কৃতজ্ঞ। আপনার ভবনে সফলভাবে সম্পন্নকৃত <strong>"ওয়াটার প্রুফিং, ড্যাম্প প্রুফিং ও হিট প্রুফিং"</strong> কাজের চূড়ান্ত বিল অত্যন্ত আনন্দের সাথে আপনার সদয় বিবেচনার জন্য দাখিল করছি।</p>
+                <p>আমরা শিল্প ও আবাসিক খাতে সর্বশেষ আধুনিক প্রযুক্তি এবং উচ্চমানসম্পন্ন পণ্য ব্যবহার করে কাজ করে থাকি। আমরা যথাযথ প্রয়োগ ও নির্ধারিত সময়ের মধ্যে আপনার প্রকল্পটি সফলভাবে সম্পন্ন করেছি। এই বিলের যেকোনো বিষয়ে বিস্তারিত জানতে অনুগ্রহ করে নিম্নস্বাক্ষরকারীর সাথে নির্দ্বিধায় যোগাযোগ করার জন্য অনুরোধ করা হলো।</p>
+                <p>এমতাবস্থায়, আমরা আশা করছি যে সম্পন্নকৃত কাজের প্রকৃত মাপজোখের ওপর ভিত্তি করে প্রস্তুতকৃত আমাদের এই বিলটি ন্যায্য ও যুক্তিসঙ্গত হিসেবে বিবেচিত হবে।</p>
+            </div>
+
+            <div class="terms-section">
+                <h3>বিল পরিশোধের শর্তাবলী:</h3>
+                <ul class="terms-list">
+                    <li data-num="১.">সম্মত ওয়ার্ক অর্ডার এবং সাইটের চূড়ান্ত মাপজোখ অনুযায়ী নির্ধারিত সকল কাজ সম্পন্ন করা হয়েছে।</li>
+                    <li data-num="২.">চূড়ান্ত বিলের পরিমাণ অনুযায়ী অবশিষ্ট বকেয়া টাকা নগদ, চেক অথবা ব্যাংক ট্রান্সফারের মাধ্যমে পরিশোধ করার জন্য আপনাকে বিনীত অনুরোধ করা হলো।</li>
+                    <li data-num="৩.">বিলকৃত এই মূল্যের মধ্যে কোনো প্রকার ভ্যাট (VAT) ও ট্যাক্স (Tax) অন্তর্ভুক্ত নয়।</li>
+                    <li data-num="৪.">চূড়ান্ত বকেয়া অর্থ ইতিমধ্যেই পরিশোধ করা হয়ে থাকলে, অনুগ্রহ করে এই পরিশোধের অনুরোধটি উপেক্ষা করুন।</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            আপনাকে সেবা প্রদানের সুযোগ দেওয়ার জন্য আপনাকে অসংখ্য ধন্যবাদ।
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div class="document" id="page-2">
+        <div class="page-content">
+            <table class="quote-table">
+                <tr>
+                    <td style="width: 8%;"></td>
+                    <td colspan="4" class="text-red" style="padding:8px;">ওয়াটার প্রুফিং, ড্যাম্প প্রুফিং ও হিট প্রুফিং কাজ - চূড়ান্ত বিল</td>
+                </tr>
+                <tr>
+                    <td colspan="5" class="bg-purple" style="padding:6px;">&nbsp;&nbsp;ভবন মালিকের নাম: <span id="page2ClientOwner"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="padding:6px; font-weight:bold;">মনোযোগ আকর্ষণ: <span id="page2ClientAttn"></span></td>
+                    <td style="padding:6px; font-weight:bold; font-size:12px; white-space:nowrap;">তারিখ: <span id="page2Date"></span></td>
+                </tr>
+                <tr>
+                    <th class="bg-purple" style="width:8%; text-align:center;">ক্রমিক নং</th>
+                    <th class="bg-purple" style="width:45%; text-align:center;">কাজ ও পণ্যের বিবরণ</th>
+                    <th class="bg-purple" style="width:12%; text-align:center;">চূড়ান্ত পরিমাণ</th>
+                    <th class="bg-purple" style="width:15%; text-align:center;">দর<br>(টাকা)</th>
+                    <th class="bg-purple" style="width:20%; text-align:center;">মোট টাকা</th>
+                </tr>
+                
+                <!-- Row 1 -->
+                <tr id="bill-row-1">
+                    <td style="text-align:center; font-weight:bold;">০১.</td>
+                    <td>
+                        <span class="bg-yellow">ছাদ প্রস্তুতিমূলক কাজ (Roof Preparation)</span><br>
+                        গ্রাইন্ডিং ক্লিয়ার, স্টোন প্যাটার্ন ক্লিয়ার, ফাটল সমাধান (Crack Solution), সিলিকন (ইউএস), লিকুইড রেজিন ফাইবার (ইউএস)
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-1"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-1"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-1"></td>
+                </tr>
+                
+                <!-- Row 2 -->
+                <tr id="bill-row-2">
+                    <td style="text-align:center; font-weight:bold;">০২.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">সিমেন্টিশাস ওয়াটারপ্রুফিং কাজ</span><br>
+                        ৩ (তিন) কোট অ্যাক্রিলিক সিমেন্টিশাস ওয়াটারপ্রুফিং কোটিং।<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K) ও সুপার ল্যাটেক্স (Super Latex)।<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-2"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-2"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-2"></td>
+                </tr>
+                
+                <!-- Row 3 -->
+                <tr id="bill-row-3">
+                    <td style="text-align:center; font-weight:bold;">০৩.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">মিড কোট (ওয়াটার স্লোপিং)</span><br>
+                        ২ (দুই) কোট কাজ (ওয়াটার স্লোপিং-এর জন্য)<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> পিউডিফিন ২কে (Pudifin 2K), সুপার ল্যাটেক্স, নিটোটাইল এমপিএ (Nitotile MPA), বালি।<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-3"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-3"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-3"></td>
+                </tr>
+                
+                <!-- Row 4 -->
+                <tr id="bill-row-4">
+                    <td style="text-align:center; font-weight:bold;">০৪.</td>
+                    <td style="padding-bottom: 0;">
+                        <span class="bg-yellow">ছাদের তাপমাত্রা হ্রাসকরণ</span><br>
+                        ২ (দুই) কোট কাজ (হিট প্রুফিং-এর জন্য)<br>
+                        <div class="inner-sub-row">
+                            <b>পণ্য:</b> রুফ সিল (Roof Seal - অ্যাক্রিলেট উইথ পিইউ)<br>
+                            <b>ব্র্যান্ড:</b> ড. ফিক্সিট (ভারত)
+                        </div>
+                    </td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-4"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-4"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-4"></td>
+                </tr>
+                
+                <!-- Row 5 -->
+                <tr id="bill-row-5">
+                    <td style="text-align:center; font-weight:bold;">০৫.</td>
+                    <td>টাইলস ডিজাইন বা অন্য কোনো কাস্টমাইজড ডিজাইন ব্যতীত সাধারণ ছাদ ফ্লোরিং।</td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-5"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-5"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-5"></td>
+                </tr>
+                
+                <!-- Row 6 -->
+                <tr id="bill-row-6">
+                    <td style="text-align:center; font-weight:bold;">০৬.</td>
+                    <td style="font-weight:bold;">কাজের জন্য প্রয়োজনীয় সকল যন্ত্রপাতি আমাদের পক্ষ থেকে সরবরাহ করা হয়েছে।</td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-qty-6"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-rate-6"></td>
+                    <td style="text-align:center; font-weight:bold; vertical-align:middle;" id="row-amt-6"></td>
+                </tr>
+                
+                <!-- Totals & Advance -->
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">মোট মূল্য</td>
+                    <td style="text-align:center; font-weight:bold;" id="total-amount"></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">পরিবহন খরচ</td>
+                    <td style="text-align:center; font-weight:bold;">প্রযোজ্য নয়</td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">সর্বমোট মূল্য</td>
+                    <td style="text-align:center; font-weight:bold;" id="grand-total"></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold; color: #000000;">পরিশোধিত টাকা (-)</td>
+                    <td style="text-align:center; font-weight:bold; color: #000000;" id="advance-amount"></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold; color: #000000; font-size: 15px;">নিট প্রদেয় টাকা</td>
+                    <td style="text-align:center; font-weight:bold; color: #000000; font-size: 15px;" id="due-amount"></td>
+                </tr>
+            </table>
+            
+            <!-- In words text -->
+            <div id="amount-in-words" style="font-weight:bold; font-size:14.2px; margin-top:10px; padding-left:20px; min-height: 20px;"></div>
+            
+            <div style="margin-top:16px; padding: 0 10px; font-weight:bold; font-size:13.5px; text-decoration:underline; text-align:justify; line-height:1.5;">
+                বিশেষ দ্রষ্টব্য: আপনার উপস্থিতিতে সরেজমিনে সম্পন্নকৃত চূড়ান্ত মাপজোখ <span id="note-qty-display">...</span> বর্গফুটের ভিত্তিতে এই বিলটি প্রস্তুত করা হয়েছে। এই চূড়ান্ত মাপজোখ অনুযায়ীই মোট বিলের পরিমাণ নির্ধারণ করা হয়েছে।
+            </div>
+        </div>
+        
+        <div class="footer">
+            আপনাকে সেবা প্রদানের সুযোগ দেওয়ার জন্য আপনাকে অসংখ্য ধন্যবাদ।
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3 ================= -->
+    <div class="document" id="page-3">
+        <div class="page-content" style="padding: 20px;">
+            <h3 style="text-decoration: underline; font-size: 18px; margin-bottom: 22px;">ওয়ারেন্টি:</h3>
+            
+            <!-- DYNAMIC WARRANTY TEXT -->
+            <p style="font-weight: bold; font-size: 22px; margin-bottom: 18px;" id="warranty-display">এই কাজের জন্য ২০ বছরের সার্ভিস ওয়ারেন্টি প্রদান করা হলো।</p>
+            
+            <p style="font-weight: bold; font-size: 14px; line-height: 1.65; text-align: justify; margin-bottom: 50px;">
+                (বিঃদ্রঃ উপরে উল্লিখিত বিলের মধ্যে সকল মালামাল, শ্রম মজুরি এবং অন্যান্য প্রাসঙ্গিক খরচ অন্তর্ভুক্ত রয়েছে। সম্পন্নকৃত কাজের প্রকৃত মাপজোখ অনুযায়ীই চূড়ান্ত হিসাব নির্ধারণ করা হয়েছে।)
+            </p>
+            
+            <p style="font-weight: bold; font-size: 15px; margin-bottom: 0px;">বিনীত,</p>
+            
+            <!-- Signature Image -->
+            <img src="sg (1).png" alt="স্বাক্ষর" style="height: 55px; margin-top: -5px; margin-bottom: 0px; margin-left: -5px; display: block; object-fit: contain; mix-blend-mode: multiply;">
+            
+            <p style="font-size: 14.5px; line-height: 1.5; margin: 0;">
+                প্রকৌশলী মির্জা আজাদ<br>
+                প্রজেক্ট ম্যানেজার<br>
+                মোবাইল: ০১৭১৪-৬৩৩৩৪১
+            </p>
+        </div>
+        
+        <div class="footer">
+            আপনাকে সেবা প্রদানের সুযোগ দেওয়ার জন্য আপনাকে অসংখ্য ধন্যবাদ।
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Cloudflare Worker API URL ---
+    const WORKER_URL = "https://billing-api.sf-shihabuddin0.workers.dev";
+
+    // --- ইংরেজি ও বাংলা সংখ্যা রূপান্তর ---
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBnDigits(input) {
+        return String(input).replace(/\d/g, d => bnDigits[d]);
+    }
+    function toEnDigits(input) {
+        return String(input).replace(/[০-৯]/g, d => bnDigits.indexOf(d));
+    }
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // --- Warranty Initialization & Update ---
+    const warrantySelect = document.getElementById('warrantySelect');
+    for (let i = 20; i <= 40; i++) {
+        let opt = document.createElement('option');
+        opt.value = i;
+        opt.innerText = toBnDigits(i) + " বছর";
+        warrantySelect.appendChild(opt);
+    }
+
+    function updateWarranty() {
+        const years = document.getElementById('warrantySelect').value;
+        document.getElementById('warranty-display').innerText = `এই কাজের জন্য ${toBnDigits(years)} বছরের সার্ভিস ওয়ারেন্টি প্রদান করা হলো।`;
+    }
+
+    // --- Ref Update Function ---
+    function updateRef() {
+        document.getElementById('displayRef').innerText = document.getElementById('refInput').value;
+    }
+
+    // --- Info Extraction Functions (বাংলা ও ইংরেজি উভয় ফোন নাম্বার সাপোর্ট করবে) ---
+    function extractClientDetails() {
+        const text = document.getElementById('clientInput').value;
+        const normalizedText = toEnDigits(text);
+        const lines = text.split('\n').map(l => l.trim()).filter(l => l !== '');
+        let name = lines[0] ? lines[0].replace(/^(বরাবর,|To,)\s*/i, '').trim() : '';
+        const phoneMatch = normalizedText.match(/(01[3-9]\d{8})/);
+        let phone = phoneMatch ? phoneMatch[1] : '';
+        if (toEnDigits(name).replace(/\D/g, '') === phone) name = '';
+        return { name, phone };
+    }
+
+    // --- Page 1 & Basic Info Handlers ---
+    const clientInput = document.getElementById('clientInput');
+    const clientDisplay = document.getElementById('clientDisplay');
+    const page2ClientOwner = document.getElementById('page2ClientOwner');
+    const page2ClientAttn = document.getElementById('page2ClientAttn');
+    const quoteNoInput = document.getElementById('quoteNoInput');
+    const displayQuoteNo = document.getElementById('displayQuoteNo');
+
+    function updateClientNameAndTitle() {
+        const lines = clientInput.value.split('\n').filter(l => l.trim() !== '');
+        if (lines.length > 0) {
+            clientDisplay.innerHTML = lines.map(line => `<b>${escapeHtml(line)}</b>`).join('<br>');
+        } else {
+            clientDisplay.innerHTML = "";
+        }
+        
+        const details = extractClientDetails();
+        const displayName = details.name || (details.phone ? toBnDigits(details.phone) : '');
+        page2ClientOwner.innerText = displayName;
+        page2ClientAttn.innerText = displayName;
+        
+        if (displayName) {
+            document.title = "চূড়ান্ত বিল - অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি " + displayName;
+        } else {
+            document.title = "চূড়ান্ত বিল - অ্যাডভান্সড ওয়াটারপ্রুফ টেকনোলজি";
+        }
+    }
+
+    clientInput.addEventListener('input', updateClientNameAndTitle);
+
+    // --- API থেকে Bill Number আনা ---
+    async function fetchNextBillNo() {
+        try {
+            const res = await fetch(`${WORKER_URL}/api/next-bill`);
+            const data = await res.json();
+            if (data.nextBill) {
+                quoteNoInput.value = data.nextBill;
+                displayQuoteNo.innerText = 'বিল নং: AWT-B-' + toBnDigits(data.nextBill) + '/২৬';
+            }
+        } catch (e) {
+            let fallbackNo = parseInt(quoteNoInput.value) || 26011;
+            quoteNoInput.value = fallbackNo;
+            displayQuoteNo.innerText = 'বিল নং: AWT-B-' + toBnDigits(fallbackNo) + '/২৬';
+        }
+    }
+
+    // --- বাংলা তারিখ ---
+    const monthNamesBn = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const today = new Date();
+    const dateString = toBnDigits(String(today.getDate()).padStart(2, '0')) + ' ' + monthNamesBn[today.getMonth()] + ' ' + toBnDigits(today.getFullYear());
+    document.getElementById('displayDate').innerText = 'তারিখ: ' + dateString;
+    document.getElementById('page2Date').innerText = dateString;
+
+    // --- Dynamic Table Logic ---
+    const advanceInput = document.getElementById('advanceInput');
+    const fullPaidCheckbox = document.getElementById('fullPaidCheckbox');
+
+    function toggleRow(id) {
+        const isChecked = document.getElementById(`enable-${id}`).checked;
+        const qtyInput = document.getElementById(`qty-${id}`);
+        const rateInput = document.getElementById(`rate-${id}`);
+        
+        if (isChecked) {
+            qtyInput.style.display = "inline-block";
+            rateInput.style.display = "inline-block";
+        } else {
+            qtyInput.style.display = "none";
+            rateInput.style.display = "none";
+        }
+        
+        if (fullPaidCheckbox.checked) handleManualAdvance();
+        renderTable();
+    }
+
+    function calculateTotalOnly() {
+        let total = 0;
+        for (let i = 1; i <= 6; i++) {
+            if (document.getElementById(`enable-${i}`).checked) {
+                let q = document.getElementById(`qty-${i}`).value;
+                let r = document.getElementById(`rate-${i}`).value;
+                if (r && q) total += parseFloat(q) * parseFloat(r);
+            }
+        }
+        return total;
+    }
+
+    function toggleFullPaid() {
+        if (fullPaidCheckbox.checked) {
+            let totalAmount = calculateTotalOnly();
+            if (totalAmount > 0) {
+                advanceInput.value = totalAmount;
+            } else {
+                alert("দয়া করে আগে পরিমাণ (Qty) এবং দর (Rate) দিন।");
+                fullPaidCheckbox.checked = false; 
+            }
+        } else {
+            advanceInput.value = 0;
+        }
+        renderTable();
+    }
+
+    function handleManualAdvance() {
+        let totalAmount = calculateTotalOnly();
+        let manualAmount = parseFloat(advanceInput.value) || 0;
+        if (totalAmount > 0 && manualAmount === totalAmount) {
+            fullPaidCheckbox.checked = true;
+        } else {
+            fullPaidCheckbox.checked = false;
+        }
+        renderTable();
+    }
+
+    // --- সংখ্যা থেকে বাংলায় কথায় রূপান্তর ---
+    function numberToBanglaWords(num) {
+        num = Math.round(num);
+        if (num === 0) return "শূন্য টাকা মাত্র।";
+
+        const words = [
+            '', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
+            'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'বিশ',
+            'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আঠাশ', 'উনত্রিশ', 'ত্রিশ',
+            'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'উনচল্লিশ', 'চল্লিশ',
+            'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'উনপঞ্চাশ', 'পঞ্চাশ',
+            'একান্ন', 'বায়ান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'উনষাট', 'ষাট',
+            'একষট্টি', 'বাষট্টি', 'তেষট্টি', 'চৌষট্টি', 'পঁয়ষট্টি', 'ছেষট্টি', 'সাতষট্টি', 'আটষট্টি', 'উনসত্তর', 'সত্তর',
+            'একাত্তর', 'বাহাত্তর', 'তিয়াত্তর', 'চুয়াত্তর', 'পঁচাত্তর', 'ছিয়াত্তর', 'সাতাত্তর', 'আটাত্তর', 'উনআশি', 'আশি',
+            'একাশি', 'বিরাশি', 'তিরাশি', 'চুরাশি', 'পঁচাশি', 'ছিয়াশি', 'সাতাশি', 'আটাশি', 'উননব্বই', 'নব্বই',
+            'একানব্বই', 'বিরানব্বই', 'তিরানব্বই', 'চুরানব্বই', 'পঁচানব্বই', 'ছিয়ানব্বই', 'সাতানব্বই', 'আটানব্বই', 'নিরানব্বই'
+        ];
+
+        function convert(n) {
+            if (n === 0) return '';
+            if (n < 100) return words[n];
+            if (n < 1000) {
+                return words[Math.floor(n / 100)] + ' শত' + (n % 100 !== 0 ? ' ' + convert(n % 100) : '');
+            }
+            if (n < 100000) {
+                return convert(Math.floor(n / 1000)) + ' হাজার' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : '');
+            }
+            if (n < 10000000) {
+                return convert(Math.floor(n / 100000)) + ' লক্ষ' + (n % 100000 !== 0 ? ' ' + convert(n % 100000) : '');
+            }
+            return convert(Math.floor(n / 10000000)) + ' কোটি' + (n % 10000000 !== 0 ? ' ' + convert(n % 10000000) : '');
+        }
+
+        return convert(num).trim() + " টাকা মাত্র।";
+    }
+
+    function renderTable() {
+        let totalAmount = 0;
+        let totalQty = 0;
+        let hasQty = false;
+        
+        for (let i = 1; i <= 6; i++) {
+            let isEnabled = document.getElementById(`enable-${i}`).checked;
+            
+            // সব সারি সবসময় দেখানো হবে
+            let tr = document.getElementById(`bill-row-${i}`);
+            tr.style.display = 'table-row';
+
+            let q = isEnabled ? document.getElementById(`qty-${i}`).value : "";
+            let r = isEnabled ? document.getElementById(`rate-${i}`).value : "";
+            
+            let qtyCell = document.getElementById(`row-qty-${i}`);
+            let rateCell = document.getElementById(`row-rate-${i}`);
+            let amtCell = document.getElementById(`row-amt-${i}`);
+            
+            if (q) { totalQty += parseFloat(q) || 0; hasQty = true; }
+
+            let n = "";
+            if (i === 3) n = "ছাদ";
+            if (i === 4) n = "সাইড ওয়াল";
+
+            if (isEnabled) {
+                let qtyCellHtml = "";
+                if (q) {
+                    qtyCellHtml = (n ? n + " =<br>" : "") + toBnDigits(q) + "<br>বর্গফুট (±)";
+                } else {
+                    qtyCellHtml = (n ? n + "<br>" : "") + "চূড়ান্ত মাপজোখ<br>বর্গফুট";
+                }
+                qtyCell.innerHTML = qtyCellHtml;
+                
+                rateCell.innerHTML = r ? `= ${toBnDigits(r)}/-<br>প্রতি<br>বর্গফুট` : "";
+                
+                if (r && q) {
+                    let amt = parseFloat(q) * parseFloat(r);
+                    totalAmount += amt;
+                    amtCell.innerHTML = toBnDigits(amt.toLocaleString('en-IN')) + '/- টাকা';
+                } else if (r && !q) {
+                    amtCell.innerHTML = '--'; 
+                } else {
+                    amtCell.innerHTML = '';
+                }
+            } else {
+                // আনচেক করা থাকলে ঘরগুলো সম্পূর্ণ ফাঁকা থাকবে
+                qtyCell.innerHTML = '';
+                rateCell.innerHTML = '';
+                amtCell.innerHTML = '';
+            }
+        }
+        
+        let advance = parseFloat(advanceInput.value) || 0;
+        let dueAmount = totalAmount > 0 ? (totalAmount - advance) : 0;
+        if (dueAmount < 0) dueAmount = 0; 
+
+        if (totalAmount > 0) {
+            document.getElementById('total-amount').innerText = toBnDigits(totalAmount.toLocaleString('en-IN')) + '/-';
+            document.getElementById('grand-total').innerText = toBnDigits(totalAmount.toLocaleString('en-IN')) + '/-';
+            document.getElementById('advance-amount').innerText = toBnDigits(advance.toLocaleString('en-IN')) + '/-';
+            
+            if (dueAmount === 0 && advance > 0) {
+                document.getElementById('due-amount').innerHTML = "<span style='color: #1e7a33;'>০</span>";
+                document.getElementById('amount-in-words').innerHTML = "<span style='color: #1e7a33; font-size: 16px;'>অবস্থা: সম্পূর্ণ বিল পরিশোধিত (FULL PAID)</span>";
+                fullPaidCheckbox.checked = true; 
+            } else {
+                document.getElementById('due-amount').innerText = toBnDigits(dueAmount.toLocaleString('en-IN')) + '/-';
+                document.getElementById('amount-in-words').innerText = "কথায়: " + numberToBanglaWords(dueAmount);
+            }
+            
+        } else {
+            document.getElementById('total-amount').innerText = "";
+            document.getElementById('grand-total').innerText = "";
+            document.getElementById('advance-amount').innerText = "";
+            document.getElementById('due-amount').innerText = "";
+            document.getElementById('amount-in-words').innerText = "";
+        }
+
+        let noteQtyDisplay = document.getElementById('note-qty-display');
+        if (hasQty && totalQty > 0) {
+            noteQtyDisplay.innerText = toBnDigits(totalQty);
+        } else {
+            noteQtyDisplay.innerText = "[মাপজোখ]";
+        }
+    }
+
+    // --- PDF Save & Cloud Upload (THEN PRINT) ---
+    async function saveAndPrint() {
+        updateClientNameAndTitle();
+        
+        const btn = document.querySelector('.download-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "⏳ ক্লাউডে সেভ হচ্ছে...";
+        btn.disabled = true;
+
+        const element = document.querySelector('.document-wrapper');
+        const billNo = quoteNoInput.value;
+        
+        const details = extractClientDetails();
+        const pageName = "Advanced_Waterproof_Technology";
+        let sanitizedName = details.name.replace(/[^a-zA-Z0-9\u0980-\u09FF]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        
+        let fileNameParts = [pageName];
+        if (sanitizedName) fileNameParts.push(sanitizedName);
+        if (details.phone) fileNameParts.push(details.phone);
+        if (!sanitizedName && !details.phone) fileNameParts.push("Bill_" + billNo);
+        
+        const generatedFileName = fileNameParts.join('_') + '.pdf';
+
+        const opt = {
+            margin: [0, 0, 0, 0],
+            filename: generatedFileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        try {
+            // ১. PDF তৈরি করে Blob হিসেবে মেমোরিতে রাখা (Cloud এ পাঠানোর জন্য)
+            const pdfBlob = await html2pdf().set(opt).from(element).output('blob');
+
+            // ২. Cloudflare Worker এ পাঠানো
+            const formData = new FormData();
+            formData.append("pdf", pdfBlob, opt.filename);
+            formData.append("billNo", billNo);
+            formData.append("clientName", details.name || "Unknown"); 
+            formData.append("phone", details.phone || "N/A"); 
+
+            const res = await fetch(`${WORKER_URL}/api/save-bill`, {
+                method: "POST",
+                body: formData
+            });
+            
+            const result = await res.json();
+            
+            if (result.success) {
+                // ৩. সেভ সাকসেসফুল হলে প্রিন্ট অপশন ওপেন করা
+                window.print();
+                
+                // ৪. এরপর নতুন বিল নাম্বার লোড করা
+                fetchNextBillNo(); 
+            } else {
+                alert("ক্লাউডে সেভ হতে সমস্যা হয়েছে! Worker API ঠিকমতো কনফিগার হয়েছে কিনা চেক করুন।");
+            }
+        } catch (e) {
+            console.error(e);
+            alert("পিডিএফ তৈরি বা সেভ করতে কোনো একটি এরর হয়েছে। কনসোল চেক করুন।");
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    // Initialize On Load
+    updateClientNameAndTitle();
+    updateWarranty(); 
+    updateRef();
+    for (let i = 1; i <= 6; i++) toggleRow(i); 
+    fetchNextBillNo(); 
+</script>
+</body>
+</html>
